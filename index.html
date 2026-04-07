@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Grafico de Temperaturas Aleatorias</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, red, black);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: linear-gradient(grey, black);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 650px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+    }
+
+    #valores {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    canvas {
+      width: 100% !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🌡️ Temperaturas em Tempo Real</h1>
+
+  <div id="valores">
+    <p id="Temperatura1">--</p>
+    <p id="Temperatura2">--</p>
+  </div>
+
+  <canvas id="grafico"></canvas>
+</div>
+
+<script>
+  function gerarTemperaturas() {
+    return [
+      Math.random() * 40,
+      Math.random() * 40
+    ];
+  }
+
+  const ctx = document.getElementById('grafico').getContext('2d');
+
+  const grafico = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: 'Temperatura 1',
+          data: [],
+          borderColor: 'red'
+        },
+        {
+          label: 'Temperatura 2',
+          data: [],
+          borderColor: 'blue'
+        }
+      ]
+    }
+  });
+
+  setInterval(() => {
+    const temps = gerarTemperaturas();
+
+    document.getElementById('Temperatura1').innerText =
+      "Temperatura 1: " + temps[0].toFixed(2) + " °C";
+
+    document.getElementById('Temperatura2').innerText =
+      "Temperatura 2: " + temps[1].toFixed(2) + " °C";
+
+    const hora = new Date().toLocaleTimeString();
+
+    grafico.data.labels.push(hora);
+    grafico.data.datasets[0].data.push(temps[0]);
+    grafico.data.datasets[1].data.push(temps[1]);
+
+    if (grafico.data.labels.length > 10) {
+      grafico.data.labels.shift();
+      grafico.data.datasets.forEach(d => d.data.shift());
+    }
+
+    grafico.update();
+
+  }, 5000);
+</script>
+
+</body>
+</html>
