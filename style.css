@@ -1,0 +1,42 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, red, black);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.card {
+  background: linear-gradient(grey, black);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 650px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+#valores {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+canvas {
+  width: 100% !important;
+}
+
+/* #botao
+{
+    width: ;
+} */
